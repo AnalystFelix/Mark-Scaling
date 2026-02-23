@@ -1,0 +1,2932 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mark Scaling | Roofing Revenue Infrastructure</title>
+    <meta
+      name="description"
+      content="Engineering predictable revenue control for roofing contractors."
+    />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <script>
+      function router(viewId) {
+        // Hide all views
+        document.querySelectorAll('.view-section').forEach(el => {
+          el.classList.remove('active');
+        });
+
+        // Map simplified IDs to actual element IDs
+        const map = {
+          'home': 'home-view',
+          'residential': 'residential-view',
+          'commercial': 'commercial-view',
+          'architecture': 'architecture-view',
+          'about': 'about-view',
+          'contact': 'contact-view',
+          'login': 'login-view',
+          'signup': 'signup-view',
+          'booking': 'booking-view',
+          'privacy': 'privacy-view',
+          'terms': 'terms-view'
+        };
+
+        const targetId = map[viewId] || 'home-view';
+        const targetElement = document.getElementById(targetId);
+
+        if (targetElement) {
+          targetElement.classList.add('active');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function scrollToResults() {
+        // If not on home, go to home first
+        const home = document.getElementById('home-view');
+        if (!home.classList.contains('active')) {
+           router('home');
+           // Small delay to allow DOM to switch
+           setTimeout(() => {
+             const results = document.getElementById('results');
+             if (results) results.scrollIntoView({ behavior: 'smooth' });
+           }, 100);
+        } else {
+           const results = document.getElementById('results');
+           if (results) results.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    </script>
+
+    <style>
+      body {
+          background-color: #030712;
+          color: #e2e8f0;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Subtle Grid Background */
+      .bg-grid {
+          background-size: 50px 50px;
+          background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                            linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+          mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+          -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+      }
+
+      /* Typography Tweaks */
+      h1, h2, h3, h4, h5, h6 {
+          letter-spacing: -0.025em; /* tracking-tight */
+      }
+
+      .title-large {
+          letter-spacing: -0.04em; /* tracking-tighter */
+      }
+
+      /* Custom Gradients */
+      .text-gradient {
+          background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+      }
+
+      .text-gradient-primary {
+          background: linear-gradient(135deg, #60a5fa 0%, #a855f7 50%, #ec4899 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+      }
+
+      /* Glassmorphism Cards */
+      .glass-card {
+          background: rgba(255, 255, 255, 0.02);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .glass-card:hover {
+          border-color: rgba(255, 255, 255, 0.15);
+          background: rgba(255, 255, 255, 0.04);
+          transform: translateY(-2px);
+          box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Hide scrollbar for clean look */
+      .no-scrollbar::-webkit-scrollbar {
+          display: none;
+      }
+      .no-scrollbar {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+      }
+
+      /* Flow Lines for AI Section */
+      .flow-connector {
+          position: relative;
+      }
+
+      @media (min-width: 768px) {
+          .flow-connector::after {
+              content: '';
+              position: absolute;
+              top: 50%;
+              right: -1rem;
+              width: 2rem;
+              height: 1px;
+              background: linear-gradient(90deg, rgba(255,255,255,0.1), rgba(255,255,255,0.0));
+              transform: translateY(-50%);
+              z-index: 0;
+          }
+      }
+
+      /* Navigation Visibility Utility */
+      .view-section {
+          display: none;
+          animation: fadeIn 0.4s ease-out;
+      }
+      .view-section.active {
+          display: block;
+      }
+
+      @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(10px); }
+          to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+          width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+          background: #030712;
+      }
+      ::-webkit-scrollbar-thumb {
+          background: #1f2937;
+          border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+          background: #374151;
+      }
+    </style>
+    <style>
+      @keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}.animate-scroll{animation:scroll 40s linear infinite}.group:hover .animate-scroll{animation-play-state:paused}.scrollbar-hide::-webkit-scrollbar{display:none}.scrollbar-hide{-ms-overflow-style:none;scrollbar-width:none}
+    </style>
+  </head>
+  <body
+    class="relative overflow-x-hidden selection:bg-indigo-500/30 selection:text-indigo-200"
+  >
+    <!-- Background Effects -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+      <div
+        class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] bg-indigo-900/20 blur-[120px] rounded-full opacity-50"
+      ></div>
+      <div
+        class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-purple-900/10 blur-[100px] rounded-full opacity-30"
+      ></div>
+      <div class="absolute inset-0 bg-grid z-0"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav
+      class="fixed top-0 w-full z-50 border-b border-white/5 bg-background/80 backdrop-blur-md"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between"
+      >
+        <button
+          onclick="router('home')"
+          class="flex items-center gap-2 group cursor-pointer"
+        >
+          <div
+            class="flex text-xs font-bold text-white bg-gradient-to-br from-indigo-500 to-purple-600 w-8 h-8 rounded items-center justify-center"
+          >
+            M
+          </div>
+          <span
+            class="font-medium text-lg tracking-tight text-white group-hover:text-gray-200 transition-colors"
+          >
+            Mark Scaling
+          </span>
+        </button>
+
+        <div
+          class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400"
+        >
+          <button
+            onclick="router('architecture')"
+            class="hover:text-white transition-colors"
+          >
+            Revenue Architecture
+          </button>
+          <button
+            onclick="router('residential')"
+            class="hover:text-white transition-colors"
+          >
+            Residential
+          </button>
+          <button
+            onclick="router('commercial')"
+            class="hover:text-white transition-colors"
+          >
+            Commercial
+          </button>
+          <button
+            onclick="scrollToResults()"
+            class="hover:text-white transition-colors"
+          >
+            Results
+          </button>
+          <button
+            onclick="router('about')"
+            class="hover:text-white transition-colors"
+          >
+            About
+          </button>
+          <button
+            onclick="router('contact')"
+            class="hover:text-white transition-colors"
+          >
+            Contact
+          </button>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <button
+            onclick="router('login')"
+            class="hidden sm:block text-sm font-medium text-gray-400 hover:text-white transition-colors"
+          >
+            Log in
+          </button>
+          <button
+            onclick="router('booking')"
+            class="bg-white text-black text-sm font-medium px-4 py-2 rounded-full hover:bg-gray-200 transition-colors shadow-[0_0_20px_-5px_rgba(255,255,255,0.3)]"
+          >
+            Book Strategy
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- CONTENT VIEWS -->
+    <div id="app-container" class="min-h-screen">
+      <!-- HOME VIEW -->
+      <main id="home-view" class="view-section active">
+        <!-- Hero Section -->
+        <section class="lg:pt-48 lg:pb-32 z-10 pt-32 pr-6 pb-24 pl-6 relative">
+          <div class="grid lg:grid-cols-12 gap-12 items-center mb-20">
+            <div class="lg:col-span-7 text-left">
+              <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-medium mb-8 animate-fade-in-up"
+              >
+                <span class="relative flex h-2 w-2">
+                  <span
+                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"
+                  ></span>
+                  <span
+                    class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"
+                  ></span>
+                </span>
+                System Update: Residential &amp; Commercial
+              </div>
+
+              <h1
+                class="text-5xl md:text-7xl font-semibold text-white title-large mb-6 leading-[1.1]"
+              >
+                Stop Buying Leads.
+                <br />
+                <span class="text-gradient-primary">Start Owning Revenue.</span>
+              </h1>
+
+              <p
+                class="text-lg md:text-xl text-gray-400 mb-10 font-light leading-relaxed max-w-2xl"
+              >
+                We engineer automated revenue infrastructure for roofing
+                contractors. Capture, qualify, and book inspections for both
+                residential storms and commercial projects without human
+                intervention.
+              </p>
+
+              <div class="flex flex-col sm:flex-row gap-4 mb-10">
+                <button
+                  onclick="router('booking')"
+                  class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-sm font-medium px-8 py-3.5 rounded-full hover:opacity-90 transition-opacity shadow-lg shadow-indigo-500/25 flex items-center justify-center gap-2"
+                >
+                  Start Your Build
+                  <iconify-icon
+                    icon="solar:arrow-right-linear"
+                    width="18"
+                  ></iconify-icon>
+                </button>
+                <button
+                  onclick="router('architecture')"
+                  class="bg-white/5 border border-white/10 text-white text-sm font-medium px-8 py-3.5 rounded-full hover:bg-white/10 transition-colors flex items-center justify-center gap-2"
+                >
+                  View System Demo
+                  <iconify-icon
+                    icon="solar:play-circle-linear"
+                    width="18"
+                  ></iconify-icon>
+                </button>
+              </div>
+
+              <!-- Navigation Paths -->
+              <div class="border-t border-white/10 pt-8">
+                <div
+                  class="text-xs text-gray-500 font-semibold uppercase tracking-wider mb-4"
+                >
+                  Select Revenue Infrastructure
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <button
+                    onclick="router('residential')"
+                    class="text-left group bg-surface/50 border border-white/5 hover:border-indigo-500/50 hover:bg-white/5 rounded-xl p-4 transition-all"
+                  >
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-white font-medium">
+                        Residential Revenue System
+                      </span>
+                      <iconify-icon
+                        icon="solar:home-smile-linear"
+                        class="text-indigo-400 group-hover:scale-110 transition-transform"
+                      ></iconify-icon>
+                    </div>
+                    <p class="text-xs text-gray-500">
+                      Storm cycles, retail replacement, &amp; automation.
+                    </p>
+                  </button>
+
+                  <button
+                    onclick="router('commercial')"
+                    class="text-left group bg-surface/50 border border-white/5 hover:border-purple-500/50 hover:bg-white/5 rounded-xl p-4 transition-all"
+                  >
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-white font-medium">
+                        Commercial Revenue System
+                      </span>
+                      <iconify-icon
+                        icon="solar:buildings-2-linear"
+                        class="text-purple-400 group-hover:scale-110 transition-transform"
+                      ></iconify-icon>
+                    </div>
+                    <p class="text-xs text-gray-500">
+                      Asset targeting, permits, &amp; decision makers.
+                    </p>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Founder Video -->
+            <div class="lg:col-span-5 relative">
+              <div
+                class="glass-card p-3 rounded-2xl border border-white/10 rotate-1 hover:rotate-0 transition-transform duration-500"
+              >
+                <div
+                  class="aspect-[4/5] bg-surfaceHighlight rounded-xl relative overflow-hidden group cursor-pointer"
+                >
+                  <div
+                    class="absolute inset-0 bg-gray-800 flex items-center justify-center"
+                  >
+                    <div
+                      class="w-full h-full bg-gradient-to-br from-indigo-900/40 to-purple-900/40 z-0 absolute"
+                    ></div>
+                    <img
+                      src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/917d6f93-fb36-439a-8c48-884b67b35381_1600w.jpg"
+                      alt="Founder"
+                      class="w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity duration-500"
+                    />
+                  </div>
+
+                  <div
+                    class="absolute inset-0 z-10 flex flex-col items-center justify-center"
+                  >
+                    <div
+                      class="w-16 h-16 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white mb-4 group-hover:scale-110 transition-transform"
+                    >
+                      <iconify-icon
+                        icon="solar:play-bold"
+                        width="28"
+                      ></iconify-icon>
+                    </div>
+                    <div class="text-center px-6">
+                      <div class="text-white font-medium text-lg">
+                        Message from Felix
+                      </div>
+                      <div class="text-gray-400 text-sm">
+                        Revenue Architect &amp; Founder
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Honest Truth Section (Scrollable) -->
+        <section
+          class="py-24 relative border-t border-white/5 bg-surfaceHighlight/20"
+        >
+          <div class="max-w-7xl mx-auto px-6 mb-16 text-center">
+            <h2
+              class="text-3xl md:text-5xl font-semibold text-white mb-4 leading-tight"
+            >
+              If We’re Being Honest —
+              <br class="hidden md:block" />
+              <span class="text-gray-400">
+                This Is What’s Really Happening.
+              </span>
+            </h2>
+            <p class="text-lg text-gray-500 max-w-2xl mx-auto">
+              Most roofing companies don’t have a roofing problem. They have a
+              control problem.
+            </p>
+          </div>
+
+          <!-- Scroll Container -->
+          <div
+            class="w-full overflow-x-auto no-scrollbar pb-12 pl-6 pr-6 -mx-0"
+          >
+            <div class="flex gap-6 min-w-max mx-auto md:justify-center">
+              <div
+                class="w-[300px] md:w-[320px] h-[440px] glass-card rounded-xl p-8 flex flex-col justify-between group snap-center border-l-2 border-l-red-500/50 hover:border-l-red-500 transition-all"
+              >
+                <div>
+                  <div
+                    class="w-12 h-12 rounded-lg bg-red-500/10 flex items-center justify-center text-red-400 mb-8 group-hover:scale-110 transition-transform duration-300"
+                  >
+                    <iconify-icon
+                      icon="solar:graph-down-linear"
+                      width="24"
+                    ></iconify-icon>
+                  </div>
+                  <h3 class="text-xl font-bold text-white mb-4 leading-snug">
+                    You Don’t Have Predictable Job Flow
+                  </h3>
+                  <p class="text-sm text-gray-400 leading-relaxed">
+                    Where are the next 10 jobs coming from? If you can't answer
+                    that with data, you're gambling, not scaling. Variance kills
+                    momentum.
+                  </p>
+                </div>
+                <div
+                  class="w-full h-px bg-white/5 group-hover:bg-white/10 transition-colors"
+                ></div>
+              </div>
+
+              <div
+                class="w-[300px] md:w-[320px] h-[440px] glass-card rounded-xl p-8 flex flex-col justify-between group snap-center border-l-2 border-l-orange-500/50 hover:border-l-orange-500 transition-all"
+              >
+                <div>
+                  <div
+                    class="w-12 h-12 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-400 mb-8 group-hover:scale-110 transition-transform duration-300"
+                  >
+                    <iconify-icon
+                      icon="solar:users-group-two-rounded-linear"
+                      width="24"
+                    ></iconify-icon>
+                  </div>
+                  <h3 class="text-xl font-bold text-white mb-4 leading-snug">
+                    You’re Renting Your Growth
+                  </h3>
+                  <p class="text-sm text-gray-400 leading-relaxed">
+                    Angi, HomeAdvisor, Thumbtack. You are buying shared leads
+                    sold to 5 other competitors. You own nothing, and the lowest
+                    price usually wins.
+                  </p>
+                </div>
+                <div
+                  class="w-full h-px bg-white/5 group-hover:bg-white/10 transition-colors"
+                ></div>
+              </div>
+
+              <div
+                class="w-[300px] md:w-[320px] h-[440px] glass-card rounded-xl p-8 flex flex-col justify-between group snap-center border-l-2 border-l-yellow-500/50 hover:border-l-yellow-500 transition-all"
+              >
+                <div>
+                  <div
+                    class="w-12 h-12 rounded-lg bg-yellow-500/10 flex items-center justify-center text-yellow-400 mb-8 group-hover:scale-110 transition-transform duration-300"
+                  >
+                    <iconify-icon
+                      icon="solar:wallet-money-linear"
+                      width="24"
+                    ></iconify-icon>
+                  </div>
+                  <h3 class="text-xl font-bold text-white mb-4 leading-snug">
+                    Being Busy Doesn’t Mean Profitable
+                  </h3>
+                  <p class="text-sm text-gray-400 leading-relaxed">
+                    Your sales team is burning out chasing tire-kickers and
+                    unqualified leads. Activity without qualification is just an
+                    expensive way to be tired.
+                  </p>
+                </div>
+                <div
+                  class="w-full h-px bg-white/5 group-hover:bg-white/10 transition-colors"
+                ></div>
+              </div>
+
+              <div
+                class="w-[300px] md:w-[320px] h-[440px] glass-card rounded-xl p-8 flex flex-col justify-between group snap-center border-l-2 border-l-indigo-500/50 hover:border-l-indigo-500 transition-all"
+              >
+                <div>
+                  <div
+                    class="w-12 h-12 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400 mb-8 group-hover:scale-110 transition-transform duration-300"
+                  >
+                    <iconify-icon
+                      icon="solar:phone-calling-linear"
+                      width="24"
+                    ></iconify-icon>
+                  </div>
+                  <h3 class="text-xl font-bold text-white mb-4 leading-snug">
+                    Your Phone Rings — But Not With Qualified Buyers
+                  </h3>
+                  <p class="text-sm text-gray-400 leading-relaxed">
+                    Inbound volume is vanity. Qualified inspection volume is
+                    sanity. Most calls are waste—solicitors, complaints, or
+                    budget shoppers.
+                  </p>
+                </div>
+                <div
+                  class="w-full h-px bg-white/5 group-hover:bg-white/10 transition-colors"
+                ></div>
+              </div>
+
+              <div
+                class="w-[300px] md:w-[320px] h-[440px] glass-card rounded-xl p-8 flex flex-col justify-between group snap-center border-l-2 border-l-purple-500/50 hover:border-l-purple-500 transition-all"
+              >
+                <div>
+                  <div
+                    class="w-12 h-12 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-400 mb-8 group-hover:scale-110 transition-transform duration-300"
+                  >
+                    <iconify-icon
+                      icon="solar:slider-minimalistic-horizontal-linear"
+                      width="24"
+                    ></iconify-icon>
+                  </div>
+                  <h3 class="text-xl font-bold text-white mb-4 leading-snug">
+                    You’re Reacting to Demand Instead of Controlling It
+                  </h3>
+                  <p class="text-sm text-gray-400 leading-relaxed">
+                    Feast or famine cycles are a choice. Infrastructure allows
+                    you to dial up volume when you need it and throttle it when
+                    you don't.
+                  </p>
+                </div>
+                <div
+                  class="w-full h-px bg-white/5 group-hover:bg-white/10 transition-colors"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Architecture Preview -->
+        <section class="py-24 px-6 bg-surface/30 border-y border-white/5">
+          <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-semibold text-white mb-6">
+              Revenue Architecture
+            </h2>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-12">
+              The three-layer stack required for dominance. Traffic, Authority,
+              and AI Conversion.
+            </p>
+            <button
+              onclick="router('architecture')"
+              class="inline-flex items-center gap-2 text-indigo-400 hover:text-white transition-colors border-b border-indigo-500/30 hover:border-white pb-1"
+            >
+              Explore the Full Architecture
+              <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+            </button>
+          </div>
+        </section>
+
+        <!-- Results Section (Anchor) -->
+        <section id="results" class="py-24 px-6 relative">
+          <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+              <h2 class="text-3xl md:text-4xl font-semibold text-white mb-4">
+                🎥 Roofing Operator Testimonials Who’ve Scaled Beyond $5M+
+              </h2>
+              <p class="text-gray-400">Data from live infrastructures.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
+              <!-- Case 1 -->
+              <div class="glass-card p-8 rounded-2xl">
+                <div class="flex items-center gap-4 mb-6">
+                  <div
+                    class="w-10 h-10 rounded-full bg-indigo-500/20 flex items-center justify-center font-bold text-white"
+                  >
+                    S
+                  </div>
+                  <div>
+                    <div class="text-white font-medium">Sky Roofing</div>
+                    <div class="text-xs text-gray-500">Midwest Region</div>
+                  </div>
+                </div>
+                <div class="space-y-4">
+                  <div>
+                    <div
+                      class="flex justify-between text-xs text-gray-400 mb-1"
+                    >
+                      <span>Monthly Revenue</span>
+                      <span class="text-green-400">+189%</span>
+                    </div>
+                    <div
+                      class="w-full bg-surfaceHighlight h-1.5 rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="bg-indigo-500 h-full w-[89%] rounded-full"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Case 2 -->
+              <div class="glass-card p-8 rounded-2xl">
+                <div class="flex items-center gap-4 mb-6">
+                  <div
+                    class="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center font-bold text-white"
+                  >
+                    G
+                  </div>
+                  <div>
+                    <div class="text-white font-medium">Great Way Roofing</div>
+                    <div class="text-xs text-gray-500">Texas</div>
+                  </div>
+                </div>
+                <div class="space-y-4">
+                  <div>
+                    <div
+                      class="flex justify-between text-xs text-gray-400 mb-1"
+                    >
+                      <span>Monthly Revenue</span>
+                      <span class="text-green-400">+267%</span>
+                    </div>
+                    <div
+                      class="w-full bg-surfaceHighlight h-1.5 rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="bg-purple-500 h-full w-[95%] rounded-full"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Case 3 -->
+              <div class="glass-card p-8 rounded-2xl">
+                <div class="flex items-center gap-4 mb-6">
+                  <div
+                    class="w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center font-bold text-white"
+                  >
+                    G
+                  </div>
+                  <div>
+                    <div class="text-white font-medium">
+                      Golden Nail Roofing
+                    </div>
+                    <div class="text-xs text-gray-500">Columbus, OH</div>
+                  </div>
+                </div>
+                <div class="space-y-4">
+                  <div>
+                    <div
+                      class="flex justify-between text-xs text-gray-400 mb-1"
+                    >
+                      <span>Close Rate</span>
+                      <span class="text-green-400">62%</span>
+                    </div>
+                    <div
+                      class="w-full bg-surfaceHighlight h-1.5 rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="bg-yellow-500 h-full w-[62%] rounded-full"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Case 4 -->
+              <div class="glass-card p-8 rounded-2xl">
+                <div class="flex items-center gap-4 mb-6">
+                  <div
+                    class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center font-bold text-white"
+                  >
+                    U
+                  </div>
+                  <div>
+                    <div class="text-white font-medium">
+                      Up Standard Roofing
+                    </div>
+                    <div class="text-xs text-gray-500">Illinois</div>
+                  </div>
+                </div>
+                <div class="space-y-4">
+                  <div>
+                    <div
+                      class="flex justify-between text-xs text-gray-400 mb-1"
+                    >
+                      <span>Pipeline Growth</span>
+                      <span class="text-green-400">+$2.1M</span>
+                    </div>
+                    <div
+                      class="w-full bg-surfaceHighlight h-1.5 rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="bg-blue-500 h-full w-[85%] rounded-full"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Case 5 -->
+              <div class="glass-card p-8 rounded-2xl">
+                <div class="flex items-center gap-4 mb-6">
+                  <div
+                    class="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center font-bold text-white"
+                  >
+                    E
+                  </div>
+                  <div>
+                    <div class="text-white font-medium">Eagles Roofing</div>
+                    <div class="text-xs text-gray-500">Florida</div>
+                  </div>
+                </div>
+                <div class="space-y-4">
+                  <div>
+                    <div
+                      class="flex justify-between text-xs text-gray-400 mb-1"
+                    >
+                      <span>Commercial Bids</span>
+                      <span class="text-green-400">+5/mo</span>
+                    </div>
+                    <div
+                      class="w-full bg-surfaceHighlight h-1.5 rounded-full overflow-hidden"
+                    >
+                      <div class="bg-red-500 h-full w-[80%] rounded-full"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contractor Stories -->
+            <div class="text-center mb-16">
+              <h2 class="text-3xl md:text-4xl font-semibold text-white mb-4">
+                Directly From Roofing Operators Who’ve Scaled Beyond $5M+
+              </h2>
+            </div>
+
+            <div class="overflow-x-auto no-scrollbar pb-8 -mx-6 px-6 mb-12">
+              <div class="flex gap-6 min-w-max">
+                <!-- Video 1 (Res) -->
+                <div
+                  class="w-[280px] aspect-square rounded-xl bg-gray-900 relative overflow-hidden group cursor-pointer border border-white/10"
+                >
+                  <img
+                    src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4734259a-bad7-422f-981e-ce01e79184f2_1600w.jpg"
+                    class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div
+                    class="absolute top-3 right-3 px-2 py-1 bg-black/60 backdrop-blur rounded text-[10px] font-medium text-white uppercase tracking-wider"
+                  >
+                    Residential Roofing Company
+                  </div>
+                  <div
+                    class="absolute inset-0 flex items-center justify-center"
+                  >
+                    <div
+                      class="w-12 h-12 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white group-hover:bg-white/30 transition-colors"
+                    >
+                      <iconify-icon
+                        icon="solar:play-bold"
+                        width="20"
+                      ></iconify-icon>
+                    </div>
+                  </div>
+                  <div
+                    class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/80 to-transparent"
+                  >
+                    <div class="text-white font-medium text-sm">
+                      Sky Roofing
+                    </div>
+                  </div>
+                </div>
+                <!-- Video 2 (Res) -->
+                <div
+                  class="w-[280px] aspect-square rounded-xl bg-gray-900 relative overflow-hidden group cursor-pointer border border-white/10"
+                >
+                  <img
+                    src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/c543a9e1-f226-4ced-80b0-feb8445a75b9_1600w.jpg"
+                    class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div
+                    class="absolute top-3 right-3 px-2 py-1 bg-black/60 backdrop-blur rounded text-[10px] font-medium text-white uppercase tracking-wider"
+                  >
+                    Residential Roofing Company
+                  </div>
+                  <div
+                    class="absolute inset-0 flex items-center justify-center"
+                  >
+                    <div
+                      class="w-12 h-12 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white group-hover:bg-white/30 transition-colors"
+                    >
+                      <iconify-icon
+                        icon="solar:play-bold"
+                        width="20"
+                      ></iconify-icon>
+                    </div>
+                  </div>
+                  <div
+                    class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/80 to-transparent"
+                  >
+                    <div class="text-white font-medium text-sm">
+                      Great Way Roofing
+                    </div>
+                  </div>
+                </div>
+                <!-- Video 3 (Res) -->
+                <div
+                  class="w-[280px] aspect-square rounded-xl bg-gray-900 relative overflow-hidden group cursor-pointer border border-white/10"
+                >
+                  <img
+                    src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/5bab247f-35d9-400d-a82b-fd87cfe913d2_1600w.webp"
+                    class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div
+                    class="absolute top-3 right-3 px-2 py-1 bg-black/60 backdrop-blur rounded text-[10px] font-medium text-white uppercase tracking-wider"
+                  >
+                    Residential Roofing Company
+                  </div>
+                  <div
+                    class="absolute inset-0 flex items-center justify-center"
+                  >
+                    <div
+                      class="w-12 h-12 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white group-hover:bg-white/30 transition-colors"
+                    >
+                      <iconify-icon
+                        icon="solar:play-bold"
+                        width="20"
+                      ></iconify-icon>
+                    </div>
+                  </div>
+                  <div
+                    class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/80 to-transparent"
+                  >
+                    <div class="text-white font-medium text-sm">
+                      Golden Nail Roofing
+                    </div>
+                  </div>
+                </div>
+                <!-- Video 4 (Com) -->
+                <div
+                  class="w-[280px] aspect-square rounded-xl bg-gray-900 relative overflow-hidden group cursor-pointer border border-white/10"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&amp;w=1000&amp;auto=format&amp;fit=crop"
+                    class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div
+                    class="absolute top-3 right-3 px-2 py-1 bg-purple-900/60 backdrop-blur rounded text-[10px] font-medium text-white uppercase tracking-wider"
+                  >
+                    Commercial Roofing Company
+                  </div>
+                  <div
+                    class="absolute inset-0 flex items-center justify-center"
+                  >
+                    <div
+                      class="w-12 h-12 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white group-hover:bg-white/30 transition-colors"
+                    >
+                      <iconify-icon
+                        icon="solar:play-bold"
+                        width="20"
+                      ></iconify-icon>
+                    </div>
+                  </div>
+                  <div
+                    class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/80 to-transparent"
+                  >
+                    <div class="text-white font-medium text-sm">
+                      Brazos Commercial Roofing
+                    </div>
+                  </div>
+                </div>
+                <!-- Video 5 (Com) -->
+                <div
+                  class="w-[280px] aspect-square rounded-xl bg-gray-900 relative overflow-hidden group cursor-pointer border border-white/10"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&amp;w=1000&amp;auto=format&amp;fit=crop"
+                    class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div
+                    class="absolute top-3 right-3 px-2 py-1 bg-purple-900/60 backdrop-blur rounded text-[10px] font-medium text-white uppercase tracking-wider"
+                  >
+                    Commercial Roofing Company
+                  </div>
+                  <div
+                    class="absolute inset-0 flex items-center justify-center"
+                  >
+                    <div
+                      class="w-12 h-12 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white group-hover:bg-white/30 transition-colors"
+                    >
+                      <iconify-icon
+                        icon="solar:play-bold"
+                        width="20"
+                      ></iconify-icon>
+                    </div>
+                  </div>
+                  <div
+                    class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/80 to-transparent"
+                  >
+                    <div class="text-white font-medium text-sm">
+                      Summit Industrial
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="py-16 border-t border-white/5 bg-surface/30">
+            <div class="text-center mb-10">
+              <h3 class="text-xl font-semibold text-white">
+                Roofing Operators We’ve Deployed Infrastructure For
+              </h3>
+            </div>
+            <div class="relative w-full overflow-hidden group">
+              <div class="flex gap-8 animate-scroll min-w-max px-6">
+                <!-- Repeat Clients for Loop -->
+                <div
+                  class="flex items-center gap-4 bg-surfaceHighlight/30 border border-white/5 p-3 pr-6 rounded-lg w-[300px]"
+                >
+                  <div
+                    class="w-12 h-12 bg-gray-700 rounded object-cover overflow-hidden"
+                  >
+                    <img
+                      src="https://i.pravatar.cc/100?u=sky"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div>
+                    <div class="text-white font-bold text-sm">Sky Roofing</div>
+                    <div class="text-xs text-gray-400">Midwest Region</div>
+                    <div
+                      class="text-[10px] text-indigo-400 uppercase tracking-wider mt-1"
+                    >
+                      Residential
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="flex items-center gap-4 bg-surfaceHighlight/30 border border-white/5 p-3 pr-6 rounded-lg w-[300px]"
+                >
+                  <div
+                    class="w-12 h-12 bg-gray-700 rounded object-cover overflow-hidden"
+                  >
+                    <img
+                      src="https://i.pravatar.cc/100?u=austin"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div>
+                    <div class="text-white font-bold text-sm">
+                      Austin Roofing
+                    </div>
+                    <div class="text-xs text-gray-400">Austin, TX</div>
+                    <div
+                      class="text-[10px] text-indigo-400 uppercase tracking-wider mt-1"
+                    >
+                      Residential
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="flex items-center gap-4 bg-surfaceHighlight/30 border border-white/5 p-3 pr-6 rounded-lg w-[300px]"
+                >
+                  <div
+                    class="w-12 h-12 bg-gray-700 rounded object-cover overflow-hidden"
+                  >
+                    <img
+                      src="https://i.pravatar.cc/100?u=great"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div>
+                    <div class="text-white font-bold text-sm">
+                      Great Way Roofing
+                    </div>
+                    <div class="text-xs text-gray-400">Texas</div>
+                    <div
+                      class="text-[10px] text-indigo-400 uppercase tracking-wider mt-1"
+                    >
+                      Residential
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="flex items-center gap-4 bg-surfaceHighlight/30 border border-white/5 p-3 pr-6 rounded-lg w-[300px]"
+                >
+                  <div
+                    class="w-12 h-12 bg-gray-700 rounded object-cover overflow-hidden"
+                  >
+                    <img
+                      src="https://i.pravatar.cc/100?u=gold"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div>
+                    <div class="text-white font-bold text-sm">
+                      Golden Nail Roofing
+                    </div>
+                    <div class="text-xs text-gray-400">Columbus, OH</div>
+                    <div
+                      class="text-[10px] text-indigo-400 uppercase tracking-wider mt-1"
+                    >
+                      Residential
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="flex items-center gap-4 bg-surfaceHighlight/30 border border-white/5 p-3 pr-6 rounded-lg w-[300px]"
+                >
+                  <div
+                    class="w-12 h-12 bg-gray-700 rounded object-cover overflow-hidden"
+                  >
+                    <img
+                      src="https://i.pravatar.cc/100?u=up"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div>
+                    <div class="text-white font-bold text-sm">
+                      Up Standard Roofing
+                    </div>
+                    <div class="text-xs text-gray-400">Illinois</div>
+                    <div
+                      class="text-[10px] text-indigo-400 uppercase tracking-wider mt-1"
+                    >
+                      Residential
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="flex items-center gap-4 bg-surfaceHighlight/30 border border-white/5 p-3 pr-6 rounded-lg w-[300px]"
+                >
+                  <div
+                    class="w-12 h-12 bg-gray-700 rounded object-cover overflow-hidden"
+                  >
+                    <img
+                      src="https://i.pravatar.cc/100?u=eagle"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div>
+                    <div class="text-white font-bold text-sm">
+                      Eagles Roofing
+                    </div>
+                    <div class="text-xs text-gray-400">Florida</div>
+                    <div
+                      class="text-[10px] text-indigo-400 uppercase tracking-wider mt-1"
+                    >
+                      Residential
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="flex items-center gap-4 bg-surfaceHighlight/30 border border-white/5 p-3 pr-6 rounded-lg w-[300px]"
+                >
+                  <div
+                    class="w-12 h-12 bg-gray-700 rounded object-cover overflow-hidden"
+                  >
+                    <img
+                      src="https://i.pravatar.cc/100?u=brazos"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div>
+                    <div class="text-white font-bold text-sm">
+                      Brazos Commercial
+                    </div>
+                    <div class="text-xs text-gray-400">Texas</div>
+                    <div
+                      class="text-[10px] text-purple-400 uppercase tracking-wider mt-1"
+                    >
+                      Commercial
+                    </div>
+                  </div>
+                </div>
+                <!-- Duplicate for Scroll -->
+                <div
+                  class="flex items-center gap-4 bg-surfaceHighlight/30 border border-white/5 p-3 pr-6 rounded-lg w-[300px]"
+                >
+                  <div
+                    class="w-12 h-12 bg-gray-700 rounded object-cover overflow-hidden"
+                  >
+                    <img
+                      src="https://i.pravatar.cc/100?u=sky"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div>
+                    <div class="text-white font-bold text-sm">Sky Roofing</div>
+                    <div class="text-xs text-gray-400">Midwest Region</div>
+                    <div
+                      class="text-[10px] text-indigo-400 uppercase tracking-wider mt-1"
+                    >
+                      Residential
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="flex items-center gap-4 bg-surfaceHighlight/30 border border-white/5 p-3 pr-6 rounded-lg w-[300px]"
+                >
+                  <div
+                    class="w-12 h-12 bg-gray-700 rounded object-cover overflow-hidden"
+                  >
+                    <img
+                      src="https://i.pravatar.cc/100?u=austin"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div>
+                    <div class="text-white font-bold text-sm">
+                      Austin Roofing
+                    </div>
+                    <div class="text-xs text-gray-400">Austin, TX</div>
+                    <div
+                      class="text-[10px] text-indigo-400 uppercase tracking-wider mt-1"
+                    >
+                      Residential
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="py-24 px-6 max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <!-- Reviews -->
+              <div class="glass-card p-6 rounded-xl">
+                <div class="flex text-yellow-400 mb-4">
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                </div>
+                <p class="text-gray-300 text-sm mb-6">
+                  “I thought I had marketing handled — until Matrk Scaling
+                  exposed what was actually limiting our growth. They pinpointed
+                  the bottleneck, engineered a real system around it, and now we
+                  scale with consistency.”
+                </p>
+                <div class="flex items-center gap-3">
+                  <img
+                    src="https://i.pravatar.cc/100?u=austin"
+                    class="w-10 h-10 rounded-full bg-gray-700"
+                  />
+                  <div class="text-xs">
+                    <div class="text-white font-bold">Austin</div>
+                    <div class="text-gray-500">Austin Roofing, TX</div>
+                  </div>
+                </div>
+              </div>
+              <div class="glass-card p-6 rounded-xl">
+                <div class="flex text-yellow-400 mb-4">
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                </div>
+                <p class="text-gray-300 text-sm mb-6">
+                  “I’ve never seen a company go this deep into the actual
+                  operations of a roofing business. This wasn’t just a website
+                  build. It was a complete revenue infrastructure upgrade. From
+                  confusion to clarity.”
+                </p>
+                <div class="flex items-center gap-3">
+                  <img
+                    src="https://i.pravatar.cc/100?u=sky"
+                    class="w-10 h-10 rounded-full bg-gray-700"
+                  />
+                  <div class="text-xs">
+                    <div class="text-white font-bold">Owner</div>
+                    <div class="text-gray-500">Sky Roofing, Midwest</div>
+                  </div>
+                </div>
+              </div>
+              <div class="glass-card p-6 rounded-xl">
+                <div class="flex text-yellow-400 mb-4">
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                </div>
+                <p class="text-gray-300 text-sm mb-6">
+                  “Before working with Matrk Scaling, growth felt unpredictable.
+                  Now inspections are consistent, our pipeline is structured,
+                  and we operate with real visibility.”
+                </p>
+                <div class="flex items-center gap-3">
+                  <img
+                    src="https://i.pravatar.cc/100?u=great"
+                    class="w-10 h-10 rounded-full bg-gray-700"
+                  />
+                  <div class="text-xs">
+                    <div class="text-white font-bold">Owner</div>
+                    <div class="text-gray-500">Great Way Roofing, TX</div>
+                  </div>
+                </div>
+              </div>
+              <div class="glass-card p-6 rounded-xl">
+                <div class="flex text-yellow-400 mb-4">
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                </div>
+                <p class="text-gray-300 text-sm mb-6">
+                  “We used to struggle to maintain steady job flow. After
+                  implementation, our system began producing consistent
+                  opportunities. It changed how we manage our entire business.”
+                </p>
+                <div class="flex items-center gap-3">
+                  <img
+                    src="https://i.pravatar.cc/100?u=gold"
+                    class="w-10 h-10 rounded-full bg-gray-700"
+                  />
+                  <div class="text-xs">
+                    <div class="text-white font-bold">Owner</div>
+                    <div class="text-gray-500">Golden Nail Roofing, OH</div>
+                  </div>
+                </div>
+              </div>
+              <div class="glass-card p-6 rounded-xl">
+                <div class="flex text-yellow-400 mb-4">
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                </div>
+                <p class="text-gray-300 text-sm mb-6">
+                  “What stood out was their understanding of roofing. They
+                  didn’t talk marketing buzzwords — they talked operational
+                  control. That’s what made the difference.”
+                </p>
+                <div class="flex items-center gap-3">
+                  <img
+                    src="https://i.pravatar.cc/100?u=up"
+                    class="w-10 h-10 rounded-full bg-gray-700"
+                  />
+                  <div class="text-xs">
+                    <div class="text-white font-bold">Owner</div>
+                    <div class="text-gray-500">Up Standard Roofing, IL</div>
+                  </div>
+                </div>
+              </div>
+              <div class="glass-card p-6 rounded-xl">
+                <div class="flex text-yellow-400 mb-4">
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                </div>
+                <p class="text-gray-300 text-sm mb-6">
+                  “Our brand presence improved immediately. Customers see us
+                  differently now. Authority increased. Close rate improved.”
+                </p>
+                <div class="flex items-center gap-3">
+                  <img
+                    src="https://i.pravatar.cc/100?u=eagle"
+                    class="w-10 h-10 rounded-full bg-gray-700"
+                  />
+                  <div class="text-xs">
+                    <div class="text-white font-bold">Owner</div>
+                    <div class="text-gray-500">Eagles Roofing, FL</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Founders & Timeline (Kept Original) -->
+        <section
+          id="founders"
+          class="py-24 px-6 bg-surface/30 border-t border-white/5"
+        >
+          <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-semibold text-center text-white mb-20">
+              Owners
+            </h2>
+            <div class="space-y-24">
+              <!-- Felix -->
+              <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                  <h3 class="text-3xl font-bold text-white mb-2">
+                    Felix Stanley
+                  </h3>
+                  <div class="text-indigo-400 font-medium mb-6">
+                    Owner, Matrk Scaling
+                  </div>
+                  <div class="prose prose-invert text-gray-400 leading-relaxed">
+                    <p class="mb-4">
+                      Hello, I’m Felix Stanley, Owner of Matrk Scaling.
+                    </p>
+                    <p class="mb-4">
+                      Over the past six years, I’ve worked alongside more than
+                      130 roofing companies across the United States. But I
+                      didn’t build this company from behind a desk.
+                    </p>
+                    <p class="mb-4">
+                      I’ve attended roofing conferences. Traveled across states.
+                      Sat inside offices. Studied real roofing operations
+                      firsthand.
+                    </p>
+                    <p class="mb-4">
+                      I don’t just build websites.
+                      <strong>I engineer revenue infrastructure.</strong>
+                    </p>
+                    <p class="mb-4">
+                      From strategy and system architecture to automation and
+                      inspection flow control—Everything is built to create
+                      operational clarity and predictable growth.
+                    </p>
+                    <p class="mb-6">
+                      This isn’t marketing. It’s engineered infrastructure.
+                      Let’s build something that positions you at the top of
+                      your market.
+                    </p>
+                  </div>
+                </div>
+                <div class="order-1 md:order-2 relative">
+                  <div
+                    class="aspect-[4/5] rounded-2xl bg-gray-800 overflow-hidden border border-white/10"
+                  >
+                    <img
+                      src="https://i.pravatar.cc/800?u=felix"
+                      alt="Felix Stanley"
+                      class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                    />
+                  </div>
+                  <!-- Seal of Excellence -->
+                  <div
+                    class="absolute -bottom-8 -left-8 w-32 h-32 bg-gradient-to-br from-yellow-400/10 to-yellow-600/10 backdrop-blur-md rounded-full border border-yellow-500/40 flex items-center justify-center p-2 shadow-2xl shadow-yellow-900/40 animate-pulse"
+                  >
+                    <div
+                      class="w-full h-full rounded-full border border-yellow-500/30 flex items-center justify-center text-center bg-black/40"
+                    >
+                      <div
+                        class="text-[10px] font-bold text-yellow-500 uppercase tracking-widest leading-tight"
+                      >
+                        Matrk Scaling
+                        <br />
+                        Seal of
+                        <br />
+                        Excellence
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Joel -->
+              <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                  <div
+                    class="aspect-[4/5] rounded-2xl bg-gray-800 overflow-hidden border border-white/10"
+                  >
+                    <img
+                      src="https://i.pravatar.cc/800?u=joel"
+                      alt="Joel Gama"
+                      class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <h3 class="text-3xl font-bold text-white mb-2">Joel Gama</h3>
+                  <div class="text-purple-400 font-medium mb-6">
+                    Co-Owner, Matrk Scaling
+                  </div>
+                  <div class="prose prose-invert text-gray-400 leading-relaxed">
+                    <p class="mb-4">
+                      Joel Gama serves as Co-Owner of Matrk Scaling, leading
+                      system deployment, technical integration, and
+                      infrastructure performance optimization.
+                    </p>
+                    <p class="mb-4">Joel focuses on:</p>
+                    <ul class="list-disc pl-5 space-y-2 mb-6">
+                      <li>Backend system architecture</li>
+                      <li>CRM integration</li>
+                      <li>Automation logic</li>
+                      <li>Performance monitoring</li>
+                      <li>Scalability engineering</li>
+                    </ul>
+                    <p class="mb-4">
+                      Where strategy meets execution, Joel ensures every roofing
+                      operator receives a system that performs reliably under
+                      real demand.
+                    </p>
+                    <p>
+                      Together, Felix and Joel operate Matrk Scaling as an
+                      infrastructure partner — not a marketing agency.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="py-24 px-6 border-t border-white/5">
+          <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl font-semibold text-center text-white mb-12">
+              Frequently Asked Questions
+            </h2>
+            <div class="space-y-4">
+              <details
+                class="group bg-surfaceHighlight/20 border border-white/5 rounded-lg overflow-hidden"
+              >
+                <summary
+                  class="flex justify-between items-center p-6 cursor-pointer list-none text-white font-medium hover:bg-white/5 transition-colors"
+                >
+                  <span>What services does Matrk Scaling offer?</span>
+                  <span class="transition-transform group-open:rotate-180">
+                    ▼
+                  </span>
+                </summary>
+                <div class="px-6 pb-6 text-gray-400 text-sm leading-relaxed">
+                  We provide complete revenue infrastructure engineering. This
+                  includes AI-driven lead capture, automated qualification
+                  systems, commercial asset targeting, CRM integrations, and
+                  full operational control systems.
+                </div>
+              </details>
+              <details
+                class="group bg-surfaceHighlight/20 border border-white/5 rounded-lg overflow-hidden"
+              >
+                <summary
+                  class="flex justify-between items-center p-6 cursor-pointer list-none text-white font-medium hover:bg-white/5 transition-colors"
+                >
+                  <span>How does the revenue infrastructure process work?</span>
+                  <span class="transition-transform group-open:rotate-180">
+                    ▼
+                  </span>
+                </summary>
+                <div class="px-6 pb-6 text-gray-400 text-sm leading-relaxed">
+                  We begin with a strategy audit to identify bottlenecks. Then
+                  we architect a custom system to capture demand, qualify
+                  opportunities automatically, and route them to your team only
+                  when ready for inspection.
+                </div>
+              </details>
+              <details
+                class="group bg-surfaceHighlight/20 border border-white/5 rounded-lg overflow-hidden"
+              >
+                <summary
+                  class="flex justify-between items-center p-6 cursor-pointer list-none text-white font-medium hover:bg-white/5 transition-colors"
+                >
+                  <span>
+                    Do you work with both residential and commercial roofing
+                    companies?
+                  </span>
+                  <span class="transition-transform group-open:rotate-180">
+                    ▼
+                  </span>
+                </summary>
+                <div class="px-6 pb-6 text-gray-400 text-sm leading-relaxed">
+                  Yes. We have specialized infrastructure for Residential
+                  (storm/retail) and Commercial (asset targeting/maintenance).
+                  Many of our clients operate hybrid models.
+                </div>
+              </details>
+              <details
+                class="group bg-surfaceHighlight/20 border border-white/5 rounded-lg overflow-hidden"
+              >
+                <summary
+                  class="flex justify-between items-center p-6 cursor-pointer list-none text-white font-medium hover:bg-white/5 transition-colors"
+                >
+                  <span>How long does implementation take?</span>
+                  <span class="transition-transform group-open:rotate-180">
+                    ▼
+                  </span>
+                </summary>
+                <div class="px-6 pb-6 text-gray-400 text-sm leading-relaxed">
+                  Typical deployment takes 14-21 days depending on the
+                  complexity of your current CRM stack and market targeting
+                  requirements.
+                </div>
+              </details>
+              <details
+                class="group bg-surfaceHighlight/20 border border-white/5 rounded-lg overflow-hidden"
+              >
+                <summary
+                  class="flex justify-between items-center p-6 cursor-pointer list-none text-white font-medium hover:bg-white/5 transition-colors"
+                >
+                  <span>Can you upgrade my existing website?</span>
+                  <span class="transition-transform group-open:rotate-180">
+                    ▼
+                  </span>
+                </summary>
+                <div class="px-6 pb-6 text-gray-400 text-sm leading-relaxed">
+                  We typically replace legacy websites with our high-performance
+                  infrastructure to ensure seamless data flow, but we can
+                  integrate with existing domains and brands.
+                </div>
+              </details>
+              <details
+                class="group bg-surfaceHighlight/20 border border-white/5 rounded-lg overflow-hidden"
+              >
+                <summary
+                  class="flex justify-between items-center p-6 cursor-pointer list-none text-white font-medium hover:bg-white/5 transition-colors"
+                >
+                  <span>Do you provide hosting and support?</span>
+                  <span class="transition-transform group-open:rotate-180">
+                    ▼
+                  </span>
+                </summary>
+                <div class="px-6 pb-6 text-gray-400 text-sm leading-relaxed">
+                  Yes, fully managed hosting, security updates, and
+                  infrastructure support are included to ensure zero downtime.
+                </div>
+              </details>
+              <details
+                class="group bg-surfaceHighlight/20 border border-white/5 rounded-lg overflow-hidden"
+              >
+                <summary
+                  class="flex justify-between items-center p-6 cursor-pointer list-none text-white font-medium hover:bg-white/5 transition-colors"
+                >
+                  <span>Is there a money-back guarantee?</span>
+                  <span class="transition-transform group-open:rotate-180">
+                    ▼
+                  </span>
+                </summary>
+                <div class="px-6 pb-6 text-gray-400 text-sm leading-relaxed">
+                  Yes. We offer a 100% Money-Back Guarantee if our
+                  infrastructure does not perform to the agreed specifications.
+                  We build for results.
+                </div>
+              </details>
+              <details
+                class="group bg-surfaceHighlight/20 border border-white/5 rounded-lg overflow-hidden"
+              >
+                <summary
+                  class="flex justify-between items-center p-6 cursor-pointer list-none text-white font-medium hover:bg-white/5 transition-colors"
+                >
+                  <span>
+                    What makes Matrk Scaling different from marketing agencies?
+                  </span>
+                  <span class="transition-transform group-open:rotate-180">
+                    ▼
+                  </span>
+                </summary>
+                <div class="px-6 pb-6 text-gray-400 text-sm leading-relaxed">
+                  Agencies sell leads or clicks. We build assets you own. Our
+                  focus is operational control, automation, and profit—not just
+                  vanity metrics like 'traffic'.
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+        <section
+          class="py-12 border-t border-white/5 bg-surface/50 overflow-hidden"
+        >
+          <div class="mb-8 text-center">
+            <h3 class="text-white font-medium">
+              Live Reviews from Roofing Operators
+            </h3>
+          </div>
+          <div
+            class="flex animate-scroll min-w-max hover:[animation-play-state:paused]"
+          >
+            <div class="flex gap-8 px-4">
+              <!-- Reviews Strip -->
+              <div
+                class="flex items-center gap-4 bg-black/40 border border-white/5 px-6 py-4 rounded-full"
+              >
+                <iconify-icon
+                  icon="logos:google-icon"
+                  width="18"
+                ></iconify-icon>
+                <div class="flex text-yellow-400 text-xs">
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                </div>
+                <span class="text-gray-300 text-xs italic">
+                  "Complete game changer for our ops."
+                </span>
+                <span class="text-white text-xs font-bold">- Mark D.</span>
+              </div>
+              <div
+                class="flex items-center gap-4 bg-black/40 border border-white/5 px-6 py-4 rounded-full"
+              >
+                <iconify-icon icon="logos:facebook" width="18"></iconify-icon>
+                <div class="flex text-yellow-400 text-xs">
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                </div>
+                <span class="text-gray-300 text-xs italic">
+                  "Finally a system that actually works."
+                </span>
+                <span class="text-white text-xs font-bold">- Sarah J.</span>
+              </div>
+              <div
+                class="flex items-center gap-4 bg-black/40 border border-white/5 px-6 py-4 rounded-full"
+              >
+                <iconify-icon
+                  icon="logos:google-icon"
+                  width="18"
+                ></iconify-icon>
+                <div class="flex text-yellow-400 text-xs">
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                </div>
+                <span class="text-gray-300 text-xs italic">
+                  "Best investment we made this year."
+                </span>
+                <span class="text-white text-xs font-bold">- James R.</span>
+              </div>
+              <div
+                class="flex items-center gap-4 bg-black/40 border border-white/5 px-6 py-4 rounded-full"
+              >
+                <iconify-icon icon="logos:facebook" width="18"></iconify-icon>
+                <div class="flex text-yellow-400 text-xs">
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                </div>
+                <span class="text-gray-300 text-xs italic">
+                  "Commercial leads are actually qualified."
+                </span>
+                <span class="text-white text-xs font-bold">- Robert T.</span>
+              </div>
+              <div
+                class="flex items-center gap-4 bg-black/40 border border-white/5 px-6 py-4 rounded-full"
+              >
+                <iconify-icon
+                  icon="logos:google-icon"
+                  width="18"
+                ></iconify-icon>
+                <div class="flex text-yellow-400 text-xs">
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                </div>
+                <span class="text-gray-300 text-xs italic">
+                  "Felix knows the industry inside out."
+                </span>
+                <span class="text-white text-xs font-bold">- David L.</span>
+              </div>
+              <!-- Duplicate for loop -->
+              <div
+                class="flex items-center gap-4 bg-black/40 border border-white/5 px-6 py-4 rounded-full"
+              >
+                <iconify-icon
+                  icon="logos:google-icon"
+                  width="18"
+                ></iconify-icon>
+                <div class="flex text-yellow-400 text-xs">
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  <iconify-icon icon="solar:star-bold"></iconify-icon>
+                </div>
+                <span class="text-gray-300 text-xs italic">
+                  "Complete game changer for our ops."
+                </span>
+                <span class="text-white text-xs font-bold">- Mark D.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- RESIDENTIAL REVENUE PAGE -->
+      <main id="residential-view" class="view-section pt-32 px-6 pb-24">
+        <div class="max-w-7xl mx-auto">
+          <div class="mb-12">
+            <button
+              onclick="router('home')"
+              class="text-gray-500 hover:text-white mb-6 text-sm flex items-center gap-1"
+            >
+              <iconify-icon icon="solar:arrow-left-linear"></iconify-icon>
+              Back to Home
+            </button>
+            <h1 class="text-4xl md:text-6xl font-semibold text-white mb-6">
+              Residential Revenue Infrastructure for Roofing Operators
+            </h1>
+            <p class="text-xl text-gray-400 max-w-3xl">
+              Engineered for velocity. Automating the capture and qualification
+              of high-intent replacement leads.
+            </p>
+          </div>
+
+          <div class="grid lg:grid-cols-3 gap-12 mb-24">
+            <div class="lg:col-span-1 space-y-2">
+              <div
+                class="text-sm font-semibold text-indigo-400 uppercase tracking-wider mb-4"
+              >
+                Targeting Vectors
+              </div>
+              <ul class="space-y-4 text-gray-300">
+                <li class="flex items-center gap-3 p-3 glass-card rounded-lg">
+                  <iconify-icon
+                    icon="solar:cloud-storm-linear"
+                    class="text-indigo-500"
+                  ></iconify-icon>
+                  Storm Cycle Targeting
+                </li>
+                <li class="flex items-center gap-3 p-3 glass-card rounded-lg">
+                  <iconify-icon
+                    icon="solar:home-smile-linear"
+                    class="text-indigo-500"
+                  ></iconify-icon>
+                  Aging Roof Markets (20yr+)
+                </li>
+                <li class="flex items-center gap-3 p-3 glass-card rounded-lg">
+                  <iconify-icon
+                    icon="solar:key-linear"
+                    class="text-indigo-500"
+                  ></iconify-icon>
+                  Real Estate Turnovers
+                </li>
+                <li class="flex items-center gap-3 p-3 glass-card rounded-lg">
+                  <iconify-icon
+                    icon="solar:city-linear"
+                    class="text-indigo-500"
+                  ></iconify-icon>
+                  Multi-Home Developments
+                </li>
+                <li class="flex items-center gap-3 p-3 glass-card rounded-lg">
+                  <iconify-icon
+                    icon="solar:shield-check-linear"
+                    class="text-indigo-500"
+                  ></iconify-icon>
+                  Insurance Claim Opportunities
+                </li>
+              </ul>
+            </div>
+            <div class="lg:col-span-2">
+              <div
+                class="glass-card p-8 rounded-2xl border-t border-t-indigo-500 h-full"
+              >
+                <h3 class="text-2xl font-semibold text-white mb-6">
+                  System Capabilities
+                </h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                  <div class="space-y-4">
+                    <h4 class="text-white font-medium flex items-center gap-2">
+                      <iconify-icon
+                        icon="solar:clock-circle-linear"
+                        class="text-indigo-400"
+                      ></iconify-icon>
+                      Under 10s Engagement
+                    </h4>
+                    <p class="text-sm text-gray-400">
+                      AI responds to inquiry signals instantly via SMS/Voice,
+                      stopping the homeowner from calling the next list entry.
+                    </p>
+                  </div>
+                  <div class="space-y-4">
+                    <h4 class="text-white font-medium flex items-center gap-2">
+                      <iconify-icon
+                        icon="solar:calendar-check-linear"
+                        class="text-indigo-400"
+                      ></iconify-icon>
+                      Automated Booking
+                    </h4>
+                    <p class="text-sm text-gray-400">
+                      Bot handles qualification (roof age, insurance, damage
+                      type) and syncs directly to your field calendar.
+                    </p>
+                  </div>
+                  <div class="space-y-4">
+                    <h4 class="text-white font-medium flex items-center gap-2">
+                      <iconify-icon
+                        icon="solar:database-linear"
+                        class="text-indigo-400"
+                      ></iconify-icon>
+                      CRM Integration
+                    </h4>
+                    <p class="text-sm text-gray-400">
+                      Full two-way sync with AccuLynx, JobNimbus, or HubSpot. No
+                      manual data entry required.
+                    </p>
+                  </div>
+                  <div class="space-y-4">
+                    <h4 class="text-white font-medium flex items-center gap-2">
+                      <iconify-icon
+                        icon="solar:shield-warning-linear"
+                        class="text-indigo-400"
+                      ></iconify-icon>
+                      Call Screening
+                    </h4>
+                    <p class="text-sm text-gray-400">
+                      AI filters out solicitors and tire-kickers. Your sales
+                      team only speaks to qualified homeowners.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-surfaceHighlight/30 rounded-3xl p-8 md:p-12 border border-white/5"
+          >
+            <h3
+              class="text-2xl md:text-3xl font-bold text-white mb-8 text-center"
+            >
+              Consistent Qualified Inspection Flow — Without Relying on
+              Third-Party Lead Providers
+            </h3>
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="bg-black/40 p-6 rounded-xl border border-white/5">
+                <div
+                  class="aspect-video bg-gray-800 rounded-lg mb-4 flex items-center justify-center relative group cursor-pointer overflow-hidden"
+                >
+                  <div
+                    class="absolute inset-0 bg-indigo-500/20 group-hover:bg-indigo-500/10 transition-colors"
+                  ></div>
+                  <iconify-icon
+                    icon="solar:play-bold"
+                    class="text-white text-4xl"
+                  ></iconify-icon>
+                </div>
+                <div class="font-medium text-white">Sky Roofing</div>
+                <div class="text-xs text-gray-500">
+                  Automated Residential Scale
+                </div>
+              </div>
+              <div class="bg-black/40 p-6 rounded-xl border border-white/5">
+                <div
+                  class="aspect-video bg-gray-800 rounded-lg mb-4 flex items-center justify-center relative group cursor-pointer overflow-hidden"
+                >
+                  <div
+                    class="absolute inset-0 bg-indigo-500/20 group-hover:bg-indigo-500/10 transition-colors"
+                  ></div>
+                  <iconify-icon
+                    icon="solar:play-bold"
+                    class="text-white text-4xl"
+                  ></iconify-icon>
+                </div>
+                <div class="font-medium text-white">Austin Roofing</div>
+                <div class="text-xs text-gray-500">
+                  CRM Dashboard Walkthrough
+                </div>
+              </div>
+              <div class="bg-black/40 p-6 rounded-xl border border-white/5">
+                <div
+                  class="aspect-video bg-gray-800 rounded-lg mb-4 flex items-center justify-center relative group cursor-pointer overflow-hidden"
+                >
+                  <div
+                    class="absolute inset-0 bg-indigo-500/20 group-hover:bg-indigo-500/10 transition-colors"
+                  ></div>
+                  <iconify-icon
+                    icon="solar:play-bold"
+                    class="text-white text-4xl"
+                  ></iconify-icon>
+                </div>
+                <div class="font-medium text-white">Elite Exteriors</div>
+                <div class="text-xs text-gray-500">
+                  Infrastructure Deployment
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-12 text-center">
+            <button
+              onclick="router('booking')"
+              class="bg-white text-black font-medium px-8 py-3.5 rounded-full hover:bg-gray-200 transition-colors"
+            >
+              Deploy Residential System
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- COMMERCIAL REVENUE PAGE -->
+      <main id="commercial-view" class="view-section pt-32 px-6 pb-24">
+        <div class="max-w-7xl mx-auto">
+          <div class="mb-12">
+            <button
+              onclick="router('home')"
+              class="text-gray-500 hover:text-white mb-6 text-sm flex items-center gap-1"
+            >
+              <iconify-icon icon="solar:arrow-left-linear"></iconify-icon>
+              Back to Home
+            </button>
+            <h1 class="text-4xl md:text-6xl font-semibold text-white mb-6">
+              Commercial Intelligence Infrastructure for Roofing Operators
+            </h1>
+            <p class="text-xl text-gray-400 max-w-3xl">
+              Strategic asset targeting. Identify decision makers, track
+              permits, and position before the bid.
+            </p>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-12 mb-24">
+            <div class="lg:col-span-4">
+              <div
+                class="bg-surfaceHighlight/30 rounded-2xl p-8 border border-white/5 h-full"
+              >
+                <div class="text-purple-400 font-mono text-xs mb-4">
+                  CORE TECHNOLOGY
+                </div>
+                <h3 class="text-2xl font-semibold text-white mb-4">
+                  Asset Targeting System (ATS)
+                </h3>
+                <p class="text-sm text-gray-400 mb-6 leading-relaxed">
+                  Our ATS monitors municipal and private data feeds to detect
+                  roof-related intent signals before they hit the public market.
+                </p>
+                <div class="space-y-3">
+                  <div class="flex items-center gap-3 text-sm text-gray-300">
+                    <div class="w-1.5 h-1.5 bg-purple-500 rounded-full"></div>
+                    Active construction permits
+                  </div>
+                  <div class="flex items-center gap-3 text-sm text-gray-300">
+                    <div class="w-1.5 h-1.5 bg-purple-500 rounded-full"></div>
+                    Development filings
+                  </div>
+                  <div class="flex items-center gap-3 text-sm text-gray-300">
+                    <div class="w-1.5 h-1.5 bg-purple-500 rounded-full"></div>
+                    Commercial transactions
+                  </div>
+                  <div class="flex items-center gap-3 text-sm text-gray-300">
+                    <div class="w-1.5 h-1.5 bg-purple-500 rounded-full"></div>
+                    Industrial expansion signals
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-8">
+              <div class="grid md:grid-cols-2 gap-6">
+                <div
+                  class="glass-card p-6 rounded-xl border-l-4 border-l-purple-500"
+                >
+                  <h4 class="text-white font-medium mb-2">
+                    Target Profile: Property Developers
+                  </h4>
+                  <p class="text-xs text-gray-400">
+                    Engage during planning phases for new construction bids.
+                  </p>
+                </div>
+                <div
+                  class="glass-card p-6 rounded-xl border-l-4 border-l-purple-500"
+                >
+                  <h4 class="text-white font-medium mb-2">
+                    Target Profile: Facility Managers
+                  </h4>
+                  <p class="text-xs text-gray-400">
+                    Identify aging flat roof assets and maintenance
+                    opportunities.
+                  </p>
+                </div>
+                <div
+                  class="glass-card p-6 rounded-xl border-l-4 border-l-purple-500"
+                >
+                  <h4 class="text-white font-medium mb-2">
+                    Target Profile: General Contractors
+                  </h4>
+                  <p class="text-xs text-gray-400">
+                    Become the preferred vendor for large-scale GC projects.
+                  </p>
+                </div>
+                <div
+                  class="glass-card p-6 rounded-xl border-l-4 border-l-purple-500"
+                >
+                  <h4 class="text-white font-medium mb-2">
+                    Target Profile: RE Asset Managers
+                  </h4>
+                  <p class="text-xs text-gray-400">
+                    Portfolio-wide preventative maintenance contracts.
+                  </p>
+                </div>
+              </div>
+
+              <div
+                class="mt-8 p-6 rounded-xl bg-purple-900/10 border border-purple-500/20"
+              >
+                <h4 class="text-white font-medium mb-2 flex items-center gap-2">
+                  <iconify-icon
+                    icon="solar:bell-linear"
+                    class="text-purple-400"
+                  ></iconify-icon>
+                  Intelligence Workflow
+                </h4>
+                <p class="text-sm text-gray-400">
+                  When a qualifying asset enters your service radius, the system
+                  alerts your team with verified decision-maker contact
+                  intelligence, enabling strategic pre-bid positioning.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-white/10 pt-16">
+            <div class="flex justify-between items-end mb-8">
+              <h3 class="text-2xl font-bold text-white">
+                Commercial Case Studies
+              </h3>
+              <div class="text-sm text-gray-500">
+                Strategic Intelligence Deployed
+              </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="bg-black/40 p-8 rounded-2xl border border-white/5">
+                <div
+                  class="aspect-video bg-gray-800 rounded-lg mb-6 flex items-center justify-center relative group cursor-pointer overflow-hidden"
+                >
+                  <div
+                    class="absolute inset-0 bg-purple-500/20 group-hover:bg-purple-500/10 transition-colors"
+                  ></div>
+                  <iconify-icon
+                    icon="solar:play-bold"
+                    class="text-white text-5xl"
+                  ></iconify-icon>
+                </div>
+                <div class="text-lg font-medium text-white">
+                  Brazos Commercial Roofing
+                </div>
+                <p class="text-sm text-gray-500 mt-2">
+                  Added $3.2M in commercial pipeline in Q1 using ATS.
+                </p>
+              </div>
+              <div class="bg-black/40 p-8 rounded-2xl border border-white/5">
+                <div
+                  class="aspect-video bg-gray-800 rounded-lg mb-6 flex items-center justify-center relative group cursor-pointer overflow-hidden"
+                >
+                  <div
+                    class="absolute inset-0 bg-purple-500/20 group-hover:bg-purple-500/10 transition-colors"
+                  ></div>
+                  <iconify-icon
+                    icon="solar:play-bold"
+                    class="text-white text-5xl"
+                  ></iconify-icon>
+                </div>
+                <div class="text-lg font-medium text-white">
+                  Summit Industrial
+                </div>
+                <p class="text-sm text-gray-500 mt-2">
+                  Secured 3 manufacturing facility reroofs via decision-maker
+                  enrichment.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-12 text-center">
+            <button
+              onclick="router('booking')"
+              class="bg-white text-black font-medium px-8 py-3.5 rounded-full hover:bg-gray-200 transition-colors"
+            >
+              Deploy Commercial Intelligence
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- REVENUE ARCHITECTURE PAGE -->
+      <main id="architecture-view" class="view-section pt-32 px-6 pb-24">
+        <div class="max-w-7xl mx-auto">
+          <button
+            onclick="router('home')"
+            class="text-gray-500 hover:text-white mb-6 text-sm flex items-center gap-1"
+          >
+            <iconify-icon icon="solar:arrow-left-linear"></iconify-icon>
+            Back to Home
+          </button>
+          <div class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-semibold text-white mb-4">
+              Revenue Architecture
+            </h1>
+            <p class="text-gray-400">
+              How the Mark Scaling AI Infrastructure Controls and Automates
+              Roofing Revenue
+            </p>
+          </div>
+
+          <div class="max-w-4xl mx-auto space-y-4">
+            <!-- Step 1 -->
+            <div
+              class="glass-card p-8 rounded-2xl border-l-4 border-l-gray-600"
+            >
+              <div class="flex items-start gap-6">
+                <div class="text-4xl font-bold text-white/10">01</div>
+                <div>
+                  <h3 class="text-xl font-semibold text-white mb-2">
+                    Property or Visitor Signal Detected
+                  </h3>
+                  <p class="text-sm text-gray-400">
+                    When someone visits your website, fills out a form, calls
+                    your number, lives in a storm-affected area, owns an aging
+                    roof, or manages a commercial property, the system
+                    identifies the opportunity immediately.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div
+              class="glass-card p-8 rounded-2xl border-l-4 border-l-indigo-500"
+            >
+              <div class="flex items-start gap-6">
+                <div class="text-4xl font-bold text-indigo-500/20">02</div>
+                <div>
+                  <h3 class="text-xl font-semibold text-white mb-2">
+                    Engagement in Under 10 Seconds
+                  </h3>
+                  <p class="text-sm text-gray-400">
+                    Within seconds, AI sends SMS, initiates voice response, and
+                    acknowledges the inquiry. No waiting. No missed calls. No
+                    delayed callbacks.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div
+              class="glass-card p-8 rounded-2xl border-l-4 border-l-indigo-500"
+            >
+              <div class="flex items-start gap-6">
+                <div class="text-4xl font-bold text-indigo-500/20">03</div>
+                <div>
+                  <h3 class="text-xl font-semibold text-white mb-2">
+                    Intelligent Qualification Layer
+                  </h3>
+                  <p class="text-sm text-gray-400">
+                    The system automatically checks: Residential or Commercial,
+                    Roof type, Urgency level, Property value, Project scope, and
+                    Service area match. Unqualified leads are filtered.
+                    Qualified opportunities move forward.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div
+              class="glass-card p-8 rounded-2xl border-l-4 border-l-gray-600"
+            >
+              <div class="flex items-start gap-6">
+                <div class="text-4xl font-bold text-white/10">04</div>
+                <div>
+                  <h3 class="text-xl font-semibold text-white mb-2">
+                    Automated Routing
+                  </h3>
+                  <p class="text-sm text-gray-400">
+                    Based on qualification: Residential leads route to
+                    inspection flow, Commercial leads route to asset targeting
+                    workflow, and Urgent jobs get priority routing. Owner is not
+                    overwhelmed.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div
+              class="glass-card p-8 rounded-2xl border-l-4 border-l-green-500"
+            >
+              <div class="flex items-start gap-6">
+                <div class="text-4xl font-bold text-green-500/20">05</div>
+                <div>
+                  <h3 class="text-xl font-semibold text-white mb-2">
+                    Calendar Sync &amp; Inspection Booking
+                  </h3>
+                  <p class="text-sm text-gray-400">
+                    Qualified leads book directly into synced calendar, receive
+                    confirmation, and get reminders automatically. No manual
+                    scheduling required.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 6 -->
+            <div
+              class="glass-card p-8 rounded-2xl border-l-4 border-l-gray-600"
+            >
+              <div class="flex items-start gap-6">
+                <div class="text-4xl font-bold text-white/10">06</div>
+                <div>
+                  <h3 class="text-xl font-semibold text-white mb-2">
+                    CRM Integration
+                  </h3>
+                  <p class="text-sm text-gray-400">
+                    Every interaction is logged: Call transcripts, SMS history,
+                    Lead source, Qualification score, Appointment status. Full
+                    pipeline visibility.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 7 -->
+            <div
+              class="glass-card p-8 rounded-2xl border-l-4 border-l-gray-600"
+            >
+              <div class="flex items-start gap-6">
+                <div class="text-4xl font-bold text-white/10">07</div>
+                <div>
+                  <h3 class="text-xl font-semibold text-white mb-2">
+                    Multi-Touch Follow-Up Engine
+                  </h3>
+                  <p class="text-sm text-gray-400">
+                    If prospect doesn’t respond: Automated SMS follow-up, Voice
+                    drop reminders, Email sequences, Re-engagement prompts. No
+                    opportunity is lost due to delay.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 8 -->
+            <div
+              class="glass-card p-8 rounded-2xl border-l-4 border-l-purple-500"
+            >
+              <div class="flex items-start gap-6">
+                <div class="text-4xl font-bold text-purple-500/20">08</div>
+                <div>
+                  <h3 class="text-xl font-semibold text-white mb-2">
+                    Commercial Asset Targeting Layer
+                  </h3>
+                  <p class="text-sm text-gray-400">
+                    For commercial operators, the system monitors construction
+                    permits, new developments, property transactions, and
+                    industrial expansion signals. When qualifying assets appear,
+                    contact intelligence surfaces and alerts are sent. This
+                    shifts you from reacting to projects to positioning before
+                    competitors.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 9 -->
+            <div
+              class="glass-card p-8 rounded-2xl border-l-4 border-l-gray-600"
+            >
+              <div class="flex items-start gap-6">
+                <div class="text-4xl font-bold text-white/10">09</div>
+                <div>
+                  <h3 class="text-xl font-semibold text-white mb-2">
+                    Owner Alert — Only When Necessary
+                  </h3>
+                  <p class="text-sm text-gray-400">
+                    Owner is notified only when a high-value opportunity
+                    qualifies, an appointment is confirmed, or a commercial
+                    asset meets criteria. The system protects owner time.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- ABOUT VIEW -->
+      <main id="about-view" class="view-section pt-32 px-6 pb-24">
+        <div class="max-w-3xl mx-auto">
+          <button
+            onclick="router('home')"
+            class="text-gray-500 hover:text-white mb-6 text-sm flex items-center gap-1"
+          >
+            <iconify-icon icon="solar:arrow-left-linear"></iconify-icon>
+            Back to Home
+          </button>
+          <h1 class="text-4xl font-semibold text-white mb-8">
+            About Mark Scaling
+          </h1>
+          <div
+            class="prose prose-invert prose-lg text-gray-400 leading-relaxed"
+          >
+            <p class="mb-6">
+              Mark Scaling deploys AI-powered revenue infrastructure for
+              residential and commercial roofing operators across 27+ U.S.
+              states.
+            </p>
+            <p class="mb-6">
+              We do not sell marketing campaigns. We engineer automated revenue
+              systems that capture real demand signals, engage prospects in
+              under 10 seconds, qualify opportunities automatically, book
+              inspections directly into your calendar, surface commercial
+              bidding intelligence, and protect owner time from unqualified
+              calls.
+            </p>
+            <p class="mb-12">
+              We operate as infrastructure partners — not lead resellers.
+            </p>
+            <button
+              onclick="router('architecture')"
+              class="text-white border-b border-indigo-500 pb-1 hover:text-indigo-400 transition-colors"
+            >
+              Explore the Revenue Architecture →
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- CONTACT VIEW -->
+      <main id="contact-view" class="view-section pt-32 px-6 pb-24">
+        <div class="max-w-3xl mx-auto">
+          <button
+            onclick="router('home')"
+            class="text-gray-500 hover:text-white mb-6 text-sm flex items-center gap-1"
+          >
+            <iconify-icon icon="solar:arrow-left-linear"></iconify-icon>
+            Back to Home
+          </button>
+          <h1 class="text-4xl font-semibold text-white mb-12">
+            Contact Mark Scaling
+          </h1>
+
+          <div class="grid md:grid-cols-2 gap-12">
+            <div>
+              <form class="space-y-6">
+                <div>
+                  <label class="block text-sm text-gray-400 mb-2">Name</label>
+                  <input
+                    type="text"
+                    class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:border-indigo-500 outline-none transition-colors"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm text-gray-400 mb-2">
+                    Company
+                  </label>
+                  <input
+                    type="text"
+                    class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:border-indigo-500 outline-none transition-colors"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm text-gray-400 mb-2">Email</label>
+                  <input
+                    type="email"
+                    class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:border-indigo-500 outline-none transition-colors"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm text-gray-400 mb-2">Phone</label>
+                  <input
+                    type="tel"
+                    class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:border-indigo-500 outline-none transition-colors"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm text-gray-400 mb-2">
+                    Service Type
+                  </label>
+                  <select
+                    class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:border-indigo-500 outline-none transition-colors"
+                  >
+                    <option class="bg-surface">Residential</option>
+                    <option class="bg-surface">Commercial</option>
+                    <option class="bg-surface">Both</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm text-gray-400 mb-2">
+                    Message
+                  </label>
+                  <textarea
+                    class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:border-indigo-500 outline-none transition-colors h-32"
+                  ></textarea>
+                </div>
+                <button
+                  type="button"
+                  onclick="router('booking')"
+                  class="w-full bg-white text-black font-medium py-3 rounded-lg hover:bg-gray-200 transition-colors"
+                >
+                  Book Strategy Call
+                </button>
+              </form>
+            </div>
+
+            <div class="space-y-8">
+              <div>
+                <h3 class="text-white font-medium mb-1">Email</h3>
+                <p class="text-gray-400">systems@markscaling.com</p>
+              </div>
+              <div>
+                <h3 class="text-white font-medium mb-1">Direct Line</h3>
+                <p class="text-gray-400">+1 (555) 012-3456</p>
+              </div>
+              <div>
+                <h3 class="text-white font-medium mb-1">Business Hours</h3>
+                <p class="text-gray-400">Mon-Fri: 8am - 6pm EST</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- LOGIN VIEW -->
+      <main id="login-view" class="view-section pt-32 px-6 pb-24">
+        <div class="max-w-md mx-auto">
+          <button
+            onclick="router('home')"
+            class="text-gray-500 hover:text-white mb-6 text-sm flex items-center gap-1"
+          >
+            <iconify-icon icon="solar:arrow-left-linear"></iconify-icon>
+            Back to Home
+          </button>
+          <div class="glass-card p-8 rounded-2xl">
+            <h2 class="text-2xl font-semibold text-white mb-6 text-center">
+              Client Portal
+            </h2>
+            <form class="space-y-4">
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">
+                  Email Address
+                </label>
+                <input
+                  type="email"
+                  class="w-full bg-surfaceHighlight border border-white/10 rounded-lg px-4 py-2.5 text-white focus:border-indigo-500 outline-none"
+                />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <label class="block text-xs text-gray-400">Password</label>
+                  <a href="#" class="text-xs text-indigo-400 hover:text-white">
+                    Forgot?
+                  </a>
+                </div>
+                <input
+                  type="password"
+                  class="w-full bg-surfaceHighlight border border-white/10 rounded-lg px-4 py-2.5 text-white focus:border-indigo-500 outline-none"
+                />
+              </div>
+              <button
+                type="button"
+                class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-medium py-2.5 rounded-lg hover:opacity-90 transition-opacity"
+              >
+                Log In
+              </button>
+            </form>
+            <div class="mt-6 text-center pt-6 border-t border-white/5">
+              <span class="text-xs text-gray-500">Don't have an account?</span>
+              <button
+                onclick="router('signup')"
+                class="text-xs text-white font-medium hover:underline"
+              >
+                Sign Up
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+      <main id="signup-view" class="view-section pt-32 px-6 pb-24">
+        <div class="max-w-md mx-auto">
+          <button
+            onclick="router('home')"
+            class="text-gray-500 hover:text-white mb-6 text-sm flex items-center gap-1"
+          >
+            <iconify-icon icon="solar:arrow-left-linear"></iconify-icon>
+            Back to Home
+          </button>
+          <div class="glass-card p-8 rounded-2xl">
+            <h2 class="text-2xl font-semibold text-white mb-6 text-center">
+              Create Account
+            </h2>
+            <form class="space-y-4">
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">
+                  Full Name
+                </label>
+                <input
+                  type="text"
+                  class="w-full bg-surfaceHighlight border border-white/10 rounded-lg px-4 py-2.5 text-white focus:border-indigo-500 outline-none"
+                />
+              </div>
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">Company</label>
+                <input
+                  type="text"
+                  class="w-full bg-surfaceHighlight border border-white/10 rounded-lg px-4 py-2.5 text-white focus:border-indigo-500 outline-none"
+                />
+              </div>
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">
+                  Email Address
+                </label>
+                <input
+                  type="email"
+                  class="w-full bg-surfaceHighlight border border-white/10 rounded-lg px-4 py-2.5 text-white focus:border-indigo-500 outline-none"
+                />
+              </div>
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">Phone</label>
+                <input
+                  type="tel"
+                  class="w-full bg-surfaceHighlight border border-white/10 rounded-lg px-4 py-2.5 text-white focus:border-indigo-500 outline-none"
+                />
+              </div>
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">Password</label>
+                <input
+                  type="password"
+                  class="w-full bg-surfaceHighlight border border-white/10 rounded-lg px-4 py-2.5 text-white focus:border-indigo-500 outline-none"
+                />
+              </div>
+              <button
+                type="button"
+                class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-medium py-2.5 rounded-lg hover:opacity-90 transition-opacity"
+              >
+                Sign Up
+              </button>
+            </form>
+            <div class="mt-6 text-center pt-6 border-t border-white/5">
+              <span class="text-xs text-gray-500">
+                Already have an account?
+              </span>
+              <button
+                onclick="router('login')"
+                class="text-xs text-white font-medium hover:underline"
+              >
+                Log In
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- BOOKING VIEW -->
+      <main id="booking-view" class="view-section pt-32 px-6 pb-24">
+        <div class="max-w-4xl mx-auto">
+          <button
+            onclick="router('home')"
+            class="text-gray-500 hover:text-white mb-6 text-sm flex items-center gap-1"
+          >
+            <iconify-icon icon="solar:arrow-left-linear"></iconify-icon>
+            Back to Home
+          </button>
+          <h1 class="text-3xl font-semibold text-white mb-8 text-center">
+            Strategy Session
+          </h1>
+          <div
+            class="glass-card p-8 rounded-2xl h-[600px] flex items-center justify-center border border-white/10 bg-surface"
+          >
+            <div class="text-center">
+              <div
+                class="w-16 h-16 rounded-full bg-indigo-500/10 flex items-center justify-center text-indigo-400 mx-auto mb-4 animate-pulse"
+              >
+                <iconify-icon
+                  icon="solar:calendar-linear"
+                  width="32"
+                ></iconify-icon>
+              </div>
+              <h3 class="text-xl text-white font-medium mb-2">
+                Calendar Loading...
+              </h3>
+              <p class="text-sm text-gray-500">
+                Connecting to secure scheduling server.
+              </p>
+              <!-- In production this would be an iframe -->
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- PRIVACY & TERMS (Simplified) -->
+      <main id="privacy-view" class="view-section pt-32 px-6 pb-24">
+        <div class="max-w-3xl mx-auto prose prose-invert">
+          <button
+            onclick="router('home')"
+            class="text-gray-500 hover:text-white mb-6 text-sm flex items-center gap-1 no-underline"
+          >
+            <iconify-icon icon="solar:arrow-left-linear"></iconify-icon>
+            Back
+          </button>
+          <h1>Privacy Policy</h1>
+          <p>
+            Information We Collect, How Information Is Used, Data Protection, No
+            Sale of Personal Information.
+          </p>
+        </div>
+      </main>
+
+      <main id="terms-view" class="view-section pt-32 px-6 pb-24">
+        <div class="max-w-3xl mx-auto prose prose-invert">
+          <button
+            onclick="router('home')"
+            class="text-gray-500 hover:text-white mb-6 text-sm flex items-center gap-1 no-underline"
+          >
+            <iconify-icon icon="solar:arrow-left-linear"></iconify-icon>
+            Back
+          </button>
+          <h1>Terms of Service</h1>
+          <p>
+            Service Description, Client Responsibilities, Intellectual Property,
+            Payment Terms, Limitation of Liability.
+          </p>
+        </div>
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-background py-12 px-6">
+      <div class="max-w-7xl mx-auto">
+        <div
+          class="flex flex-col md:flex-row justify-between items-start gap-12 mb-12"
+        >
+          <div class="max-w-xs">
+            <div class="flex items-center gap-2 mb-4">
+              <div
+                class="w-6 h-6 rounded bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-[10px]"
+              >
+                M
+              </div>
+              <span class="font-medium text-white tracking-tight">
+                Mark Scaling
+              </span>
+            </div>
+            <p class="text-sm text-gray-500">
+              Engineering predictable revenue control for elite roofing
+              contractors.
+            </p>
+            <div class="flex gap-4 mt-6">
+              <a
+                href="#"
+                target="_blank"
+                class="text-gray-500 hover:text-white transition-colors"
+              >
+                <iconify-icon icon="akar-icons:instagram-fill"></iconify-icon>
+              </a>
+              <a
+                href="#"
+                target="_blank"
+                class="text-gray-500 hover:text-white transition-colors"
+              >
+                <iconify-icon icon="akar-icons:facebook-fill"></iconify-icon>
+              </a>
+              <a
+                href="#"
+                target="_blank"
+                class="text-gray-500 hover:text-white transition-colors"
+              >
+                <iconify-icon icon="akar-icons:linkedin-fill"></iconify-icon>
+              </a>
+              <a
+                href="#"
+                target="_blank"
+                class="text-gray-500 hover:text-white transition-colors"
+              >
+                <iconify-icon icon="akar-icons:twitter-fill"></iconify-icon>
+              </a>
+              <a
+                href="#"
+                target="_blank"
+                class="text-gray-500 hover:text-white transition-colors"
+              >
+                <iconify-icon icon="akar-icons:youtube-fill"></iconify-icon>
+              </a>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-12">
+            <div>
+              <h4 class="text-white text-sm font-medium mb-4">Platform</h4>
+              <ul class="space-y-2 text-sm text-gray-500">
+                <li>
+                  <button
+                    onclick="router('home')"
+                    class="hover:text-indigo-400 transition-colors"
+                  >
+                    AI Engine
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onclick="router('residential')"
+                    class="hover:text-indigo-400 transition-colors"
+                  >
+                    Residential System
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onclick="router('commercial')"
+                    class="hover:text-indigo-400 transition-colors"
+                  >
+                    Commercial System
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onclick="router('architecture')"
+                    class="hover:text-indigo-400 transition-colors"
+                  >
+                    Revenue Architecture
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="text-white text-sm font-medium mb-4">Company</h4>
+              <ul class="space-y-2 text-sm text-gray-500">
+                <li>
+                  <button
+                    onclick="router('about')"
+                    class="hover:text-indigo-400 transition-colors"
+                  >
+                    About
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onclick="router('home'); setTimeout(() =&gt; document.getElementById('founders').scrollIntoView({behavior: 'smooth'}), 100)"
+                    class="hover:text-indigo-400 transition-colors"
+                  >
+                    Founders
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onclick="scrollToResults()"
+                    class="hover:text-indigo-400 transition-colors"
+                  >
+                    Results
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onclick="router('contact')"
+                    class="hover:text-indigo-400 transition-colors"
+                  >
+                    Contact
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="text-white text-sm font-medium mb-4">Legal</h4>
+              <ul class="space-y-2 text-sm text-gray-500">
+                <li>
+                  <button
+                    onclick="router('privacy')"
+                    class="hover:text-indigo-400 transition-colors"
+                  >
+                    Privacy Policy
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onclick="router('terms')"
+                    class="hover:text-indigo-400 transition-colors"
+                  >
+                    Terms of Service
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5 text-xs text-gray-600"
+        >
+          <div>© 2026 Mark Scaling Inc. All Rights Reserved.</div>
+          <div class="flex gap-4 mt-4 md:mt-0">
+            <a
+              href="#"
+              target="_blank"
+              class="text-gray-500 hover:text-white transition-colors"
+            >
+              <iconify-icon
+                icon="akar-icons:instagram-fill"
+                width="18"
+              ></iconify-icon>
+            </a>
+            <a
+              href="#"
+              target="_blank"
+              class="text-gray-500 hover:text-white transition-colors"
+            >
+              <iconify-icon
+                icon="akar-icons:facebook-fill"
+                width="18"
+              ></iconify-icon>
+            </a>
+            <a
+              href="#"
+              target="_blank"
+              class="text-gray-500 hover:text-white transition-colors"
+            >
+              <iconify-icon
+                icon="akar-icons:linkedin-fill"
+                width="18"
+              ></iconify-icon>
+            </a>
+            <a
+              href="#"
+              target="_blank"
+              class="text-gray-500 hover:text-white transition-colors"
+            >
+              <iconify-icon
+                icon="akar-icons:twitter-fill"
+                width="18"
+              ></iconify-icon>
+            </a>
+            <a
+              href="#"
+              target="_blank"
+              class="text-gray-500 hover:text-white transition-colors"
+            >
+              <iconify-icon
+                icon="akar-icons:youtube-fill"
+                width="18"
+              ></iconify-icon>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Simple JS Router -->
+    <script>
+      function router(viewId) {
+        // Hide all views
+        document.querySelectorAll('.view-section').forEach(el => {
+          el.classList.remove('active');
+        });
+
+        // Map simplified IDs to actual element IDs
+        const map = {
+          'home': 'home-view',
+          'residential': 'residential-view',
+          'commercial': 'commercial-view',
+          'architecture': 'architecture-view',
+          'about': 'about-view',
+          'contact': 'contact-view',
+          'login': 'login-view',
+          'booking': 'booking-view',
+          'privacy': 'privacy-view',
+          'terms': 'terms-view'
+        };
+
+        const targetId = map[viewId] || 'home-view';
+        const targetElement = document.getElementById(targetId);
+
+        if (targetElement) {
+          targetElement.classList.add('active');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function scrollToResults() {
+        // If not on home, go to home first
+        const home = document.getElementById('home-view');
+        if (!home.classList.contains('active')) {
+           router('home');
+           // Small delay to allow DOM to switch
+           setTimeout(() => {
+             const results = document.getElementById('results');
+             if (results) results.scrollIntoView({ behavior: 'smooth' });
+           }, 100);
+        } else {
+           const results = document.getElementById('results');
+           if (results) results.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    </script>
+  </body>
+</html>
